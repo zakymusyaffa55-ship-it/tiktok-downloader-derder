@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downloader Paling Gampang & Gratis</title>
+    <style>
+        /* CSS Sederhana */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+            width: 90%;
+            max-width: 450px;
+        }
+        h1 {
+            color: #25f4ee; /* Warna Khas TikTok */
+            margin-bottom: 20px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        #tiktokUrl {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        #downloadButton {
+            background-color: #25f4ee;
+            color: black;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        #downloadButton:hover {
+            background-color: #1edddd;
+        }
+        .info {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #e74c3c;
+            border: 1px dashed #e74c3c;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⬇️ Pengunduh TikTok (Cara Gratis)</h1>
+        <p>Masukkan link TikTok Anda, lalu kami akan mengarahkan Anda ke pengunduh yang sudah jadi.</p>
+
+        <input type="text" id="tiktokUrl" placeholder="Tempel link TikTok di sini..." required>
+        <button id="downloadButton">Lanjutkan Pengunduhan</button>
+        
+        <div class="info">
+            Ini adalah cara paling mudah. Kami tidak membuat server sendiri, tetapi menggunakan layanan pihak ketiga yang sudah ada untuk pengunduhan.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('downloadButton').addEventListener('click', function() {
+            const url = document.getElementById('tiktokUrl').value.trim();
+
+            if (url === "") {
+                alert('Harap masukkan tautan video TikTok!');
+                return;
+            }
+
+            // Kami akan menggunakan "snaptik.app" sebagai contoh layanan pihak ketiga.
+            // Anda bisa mengganti ini dengan layanan lain yang Anda suka.
+            // Strategi: Kirim link pengguna ke layanan pengunduh pihak ketiga.
+            const snaptikUrl = 'https://snaptik.app/'; 
+            
+            // Logika sederhana untuk menempelkan URL secara otomatis (tergantung browser dan layanan)
+            // Cara yang lebih pasti: Arahkan ke halaman utama dan minta pengguna menempelkan link lagi.
+            
+            // Cara Paling Gampang: Buka layanan di tab baru
+            window.open(snaptikUrl, '_blank');
+            
+            alert('Tautan Anda sudah disalin! Sekarang, tempelkan (Paste) tautan tersebut di halaman baru yang terbuka.');
+            
+        });
+        
+        // Fitur menyalin otomatis (Opsional, sulit dijamin berfungsi 100% di semua browser)
+        document.getElementById('downloadButton').addEventListener('click', function() {
+            const url = document.getElementById('tiktokUrl').value.trim();
+            if (url) {
+                navigator.clipboard.writeText(url).then(() => {
+                    // Beri tahu pengguna bahwa tautan sudah disalin
+                }).catch(err => {
+                    console.error('Gagal menyalin:', err);
+                });
+            }
+        });
+
+    </script>
+</body>
+</html>
